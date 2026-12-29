@@ -508,6 +508,7 @@ page()
 heading("9. Ranked 90-Day Turnaround Plan")
 
 plan_table = [["Priority", "Initiative", "Timeline", "Owner", "Success measure"]]
+
 for _, r in action_plan.iterrows():
     plan_table.append([
         str(r["priority"]),
@@ -516,8 +517,34 @@ for _, r in action_plan.iterrows():
         str(r["owner"]),
         str(r["kpi"])
     ])
+
 add_table(plan_table, [13*mm, 39*mm, 25*mm, 38*mm, 55*mm], 6)
 
+subheading("Estimated monthly financial impact")
+
+impact_table = [["Initiative", "Financial impact and qualification"]]
+
+financial_impact = {
+    "FEST50 discount control":
+        "₹9.63 lakh/month gross discount reduction at ₹20/order reduction, assuming constant order volume.",
+    "B03 delivery recovery":
+        "Not yet quantified in rupees. A 50% late-rate scenario represents 577 fewer late orders.",
+    "Hyderabad refund investigation":
+        "₹2.54 lakh/month historical refund exposure; recoverable savings are unverified.",
+    "Marketing CAC reallocation":
+        "To be quantified through incremental CAC and 30/60-day contribution tests.",
+    "App v5.0 conversion investigation":
+        "To be quantified through controlled conversion and contribution-per-session tests."
+}
+
+for _, r in action_plan.iterrows():
+    initiative = str(r["initiative"])
+    impact_table.append([
+        initiative,
+        financial_impact.get(initiative, "To be quantified after validation.")
+    ])
+
+add_table(impact_table, [48*mm, 122*mm], 6)
 subheading("Execution principles")
 bullet("Days 1–30: control discount exposure, investigate B03 and open refund-risk cases.")
 bullet("Days 31–60: test acquisition-channel incrementality and referral scalability.")
@@ -619,3 +646,5 @@ print("\nBOARD REPORT GENERATED")
 print("PDF:", PDF_PATH)
 print("Charts saved in:", REPORTS)
 print("Report size:", PDF_PATH.stat().st_size, "bytes")
+
+
