@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
@@ -576,9 +576,10 @@ bullet("Scenario estimates assume stated conditions and must not be interpreted 
 
 subheading("Reproducibility")
 P(
-    "The accompanying project contains the analysis scripts, processed datasets "
-    "and CSV evidence files. The report should be read together with the "
-    "source data and the documented cleaning and financial-model assumptions."
+        "The public GitHub repository contains the analysis scripts and documentation. "
+        "Derived datasets and detailed evidence files are retained separately and are "
+        "not publicly distributed. The report should be read together with the official "
+        "challenge data and documented assumptions."
 )
 
 P(
